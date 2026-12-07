@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070913">
+    <title>NEXO Domótica — Ecosistema Inteligente para el Hogar y Espacios</title>
+    <meta name="description" content="Control total de iluminación, enchufes, térmicos DIN Rail, cisterna y seguridad inteligente desde tu smartphone. Descarga NEXO para Android (próximamente iOS).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./estilos.css/estilos.css">
+    <link rel="icon" type="image/png" href="./img/logodomotica.png">
+    
+</head>
+
+<body>
+    <!-- Ambient Glow Blobs -->
+    <div class="ambient-bg">
+        <div class="orb orb-purple"></div>
+        <div class="orb orb-cyan"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#inicio" class="brand">
+                <div class="brand-icon-wrap">
+                    <img src="./img/logodomotica.png" alt="NEXO Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-fallback" style="display:none;">N</span>
+                </div>
+                <span class="brand-text">N<span class="text-gradient">EXO</span></span>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#funciones" data-i18n="nav_features">Funciones</a>
+                <a href="#app-preview" data-i18n="nav_app">La App</a>
+                <a href="#manual" data-i18n="nav_manual">Manual de Usuario</a>
+                <a href="#beneficios" data-i18n="nav_benefits">Beneficios</a>
+                <a href="#descargar" class="nav-cta-mobile" data-i18n="nav_download">Descargar App</a>
+            </nav>
+
+            <div class="nav-controls">
+                <!-- Language Selector -->
+                <div class="lang-dropdown">
+                    <button class="control-pill" id="btn-lang-toggle" aria-label="Cambiar idioma">
+                        <span class="icon-globe">🌐</span>
+                        <span id="current-lang-label">ES</span>
+                        <span class="chevron">▾</span>
+                    </button>
+                    <div class="lang-menu" id="lang-menu">
+                        <button type="button" data-lang="es" class="active">🇪🇸 Español</button>
+                        <button type="button" data-lang="en">🇬🇧 English</button>
+                        <button type="button" data-lang="de">🇩🇪 Deutsch</button>
+                        <button type="button" data-lang="fr">🇫🇷 Français</button>
+                    </div>
+                </div>
+
+                <!-- Theme Toggle (Dark / Light) -->
+                <button class="control-pill icon-only" id="btn-theme-toggle" title="Alternar modo oscuro / claro" aria-label="Cambiar tema">
+                    <span id="theme-icon">☀️</span>
+                </button>
+
+                <!-- Primary Download Button -->
+                <a href="#descargar" class="btn-primary btn-sm desktop-only" data-i18n="nav_download">Descargar App</a>
+
+                <!-- Mobile Hamburger -->
+                <button class="hamburger" id="btn-hamburger" aria-label="Abrir menú">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="container hero-grid">
+            <div class="hero-text reveal">
+                <div class="badge-pill">
+                    <span class="pulse-dot"></span>
+                    <span data-i18n="hero_badge">ECOSISTEMA DOMÓTICO DE NUEVA GENERACIÓN</span>
+                </div>
+                <h1>
+                    <span data-i18n="hero_title_1">Tu hogar y tus espacios bajo</span>
+                    <span class="text-gradient" data-i18n="hero_title_2">control absoluto.</span>
+                </h1>
+                <p class="hero-desc" data-i18n="hero_subtitle">
+                    Gestiona iluminación, enchufes inteligentes, térmicos DIN Rail, cisterna y seguridad desde una sola aplicación ultrarrápida y minimalista.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#descargar" class="btn-primary">
+                        <span>🤖</span>
+                        <span data-i18n="hero_btn_android">Descargar para Android</span>
+                    </a>
+                    <a href="#app-preview" class="btn-secondary">
+                        <span>✨</span>
+                        <span data-i18n="hero_btn_demo">Explorar Interfaz</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <strong>&lt; 25ms</strong>
+                        <span data-i18n="stat_latency">Respuesta MQTT</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-box">
+                        <strong>BLE + Wi-Fi</strong>
+                        <span data-i18n="stat_pairing">Enlace Instantáneo</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-box">
+                        <strong>230V / CE</strong>
+                        <span data-i18n="stat_standard">Estándar Europeo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Hero Phone Mockup -->
+            <div class="hero-visual reveal">
+                <div class="phone-frame floating">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="app-mock-header">
+                            <div>
+                                <small>ECOSISTEMA NEXO</small>
+                                <h4>Panel de Control</h4>
+                            </div>
+                            <span class="status-badge-live">● ONLINE</span>
+                        </div>
+
+                        <!-- Interactive Demo Switches inside Hero Phone -->
+                        <div class="mock-radar-card">
+                            <div class="radar-ring"></div>
+                            <div>
+                                <strong>RADAR NEXO</strong>
+                                <small id="hero-radar-txt">Escaneando dispositivo...</small>
+                            </div>
+                        </div>
+
+                        <div class="mock-device-list">
+                            <div class="mock-device active" data-mock-toggle>
+                                <div class="dev-info">
+                                    <span class="dev-icon">💡</span>
+                                    <div>
+                                        <strong>Iluminación</strong>
+                                        <small>Escena Cálida · 100%</small>
+                                    </div>
+                                </div>
+                                <div class="mock-switch on"></div>
+                            </div>
+
+                            <div class="mock-device" data-mock-toggle>
+                                <div class="dev-info">
+                                    <span class="dev-icon">🔌</span>
+                                    <div>
+                                        <strong>Enchufes</strong>
+                                        <small>Módulo Inteligente 16A</small>
+                                    </div>
+                                </div>
+                                <div class="mock-switch"></div>
+                            </div>
+
+                            <div class="mock-device active" data-mock-toggle>
+                                <div class="dev-info">
+                                    <span class="dev-icon">⚡</span>
+                                    <div>
+                                        <strong>Sistemas · Térmicos</strong>
+                                        <small id="hero-watts-display">1.42 kW · 220V</small>
+                                    </div>
+                                </div>
+                                <div class="mock-switch on"></div>
+                            </div>
+                        </div>
+
+                        <div class="mock-energy-bar">
+                            <div class="energy-bar-top">
+                                <span>Cisterna · Nivel y Bomba</span>
+                                <strong>ACTIVO</strong>
+                            </div>
+                            <div class="mini-bars">
+                                <span style="height:35%"></span>
+                                <span style="height:50%"></span>
+                                <span style="height:40%"></span>
+                                <span style="height:75%"></span>
+                                <span style="height:60%"></span>
+                                <span style="height:95%" class="peak"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="section" id="funciones">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="feat_tag">FUNCIONALIDADES CLAVE</span>
+                <h2 data-i18n="feat_title">Todo el control de tu hogar en tu bolsillo</h2>
+                <p data-i18n="feat_sub">Diseñada para viviendas particulares, oficinas, locales o espacios que exigen estabilidad, ahorro energético y simplicidad.</p>
+            </div>
+
+            <div class="features-grid">
+                <article class="glass-card reveal">
+                    <div class="card-icon cyan">📡</div>
+                    <h3 data-i18n="f1_title">Radar NEXO & Enlace BLE</h3>
+                    <p data-i18n="f1_desc">Detecta automáticamente módulos cercanos por Bluetooth de bajo consumo y configúralos a tu red Wi-Fi en segundos sin configuraciones complejas.</p>
+                </article>
+
+                <article class="glass-card reveal">
+                    <div class="card-icon purple">⚡</div>
+                    <h3 data-i18n="f2_title">Telemetría, Térmicos y Cisterna</h3>
+                    <p data-i18n="f2_desc">Supervisa en vivo el consumo en kilovatios (kW), voltaje (V) y amperaje (A) de cargas generales, además del nivel y bomba de cisterna.</p>
+                </article>
+
+                <article class="glass-card reveal">
+                    <div class="card-icon cyan">⏱️</div>
+                    <h3 data-i18n="f3_title">Temporizadores Inteligentes</h3>
+                    <p data-i18n="f3_desc">Programa encendidos y apagados automáticos por días de la semana y franjas horarias exactas para luces, bombas o climatización.</p>
+                </article>
+
+                <article class="glass-card reveal">
+                    <div class="card-icon red">🛡️</div>
+                    <h3 data-i18n="f4_title">Seguridad Nexo y Accesos</h3>
+                    <p data-i18n="f4_desc">Gestiona cerraduras inteligentes (próximamente), claves maestras y botón de apagado general de emergencia en un solo toque.</p>
+                </article>
+
+                <article class="glass-card reveal">
+                    <div class="card-icon purple">🌍</div>
+                    <h3 data-i18n="f5_title">Interfaz Multilingüe</h3>
+                    <p data-i18n="f5_desc">Cambia instantáneamente entre Español, Inglés, Alemán y Francés desde la aplicación.</p>
+                </article>
+
+                <article class="glass-card reveal">
+                    <div class="card-icon cyan">🤖</div>
+                    <h3 data-i18n="f6_title">Asistente NexoBot & Soporte</h3>
+                    <p data-i18n="f6_desc">Diagnóstico integrado en la app con asistente inteligente y canal directo con soporte técnico especializado ante cualquier consulta.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE APP SHOWCASE / SCREENSHOTS GALLERY -->
+    <section class="section alt-bg" id="app-preview">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="app_tag">CAPTURAS E INTERFAZ REAL</span>
+                <h2 data-i18n="app_title">Explora cada pantalla de NEXO</h2>
+                <p data-i18n="app_sub">Haz clic en cada módulo para ver cómo funciona la experiencia real dentro de la aplicación móvil.</p>
+            </div>
+
+            <div class="showcase-wrapper reveal">
+                <div class="showcase-tabs" id="showcase-tabs">
+                    <button class="tab-btn active" data-screen="panel">
+                        <span>🎛️</span> <span data-i18n="tab_panel">Panel Principal y Radar</span>
+                    </button>
+                    <button class="tab-btn" data-screen="energia">
+                        <span>⚡</span> <span data-i18n="tab_energy">Sistemas y Térmicos</span>
+                    </button>
+                    <button class="tab-btn" data-screen="wifi">
+                        <span>📶</span> <span data-i18n="tab_wifi">Inicio y Dispositivos</span>
+                    </button>
+                    <button class="tab-btn" data-screen="timer">
+                        <span>⏱️</span> <span data-i18n="tab_timer">Soporte y Estado</span>
+                    </button>
+                </div>
+
+                <div class="showcase-display">
+                    <!-- Screen Preview Frame -->
+                    <div class="showcase-phone">
+                        <div class="screen-view active" id="screen-panel">
+                            <img src="./img/panelcontrol.png.jpeg" alt="Pantalla Panel de Control NEXO" class="real-screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fallback-ui" style="display:none;">
+                                <div class="fb-top">ECOSISTEMA NEXO · PANEL DE CONTROL</div>
+                                <div class="fb-card">📡 RADAR NEXO · Escaneando dispositivo... (+ Nuevo)</div>
+                                <div class="fb-card">💡 ILUMINACIÓN</div>
+                                <div class="fb-card">🔌 ENCHUFES</div>
+                                <div class="fb-card">⚙️ SISTEMAS (💧 · ⚡ · 🔐)</div>
+                            </div>
+                        </div>
+
+                        <div class="screen-view" id="screen-energia">
+                            <img src="./img/sistemas.png.jpeg" alt="Pantalla Sistemas NEXO" class="real-screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fallback-ui" style="display:none;">
+                                <div class="fb-top">⚙️ SISTEMAS NEXO</div>
+                                <div class="fb-card">💧 Cisterna · ACTIVO · Nivel y Bomba</div>
+                                <div class="fb-card highlight">⚡ Térmicos · Cargas Generales</div>
+                                <div class="fb-card">🔐 Cerradura · PRÓXIMAMENTE · Seguridad Nexo</div>
+                            </div>
+                        </div>
+
+                        <div class="screen-view" id="screen-wifi">
+                            <img src="./img/principal.png.jpeg" alt="Pantalla Principal NEXO" class="real-screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fallback-ui" style="display:none;">
+                                <div class="fb-top">NEXO · ECOSISTEMA</div>
+                                <div class="fb-card">MIS DISPOSITIVOS</div>
+                                <div class="fb-card">SERVICIO TÉCNICO</div>
+                                <div class="fb-btn">SEGURIDAD NEXO</div>
+                            </div>
+                        </div>
+
+                        <div class="screen-view" id="screen-timer">
+                            <img src="./img/panelcontrol.png.jpeg" alt="Soporte y Estado NEXO" class="real-screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fallback-ui" style="display:none;">
+                                <div class="fb-top">DIAGNÓSTICO Y ESTADO</div>
+                                <div class="fb-card">🔧 Soporte Técnico y NexoBot</div>
+                                <div class="fb-card">📊 Estado del Sistema en Tiempo Real</div>
+                                <div class="fb-btn">APAGAR TODO</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen Description -->
+                    <div class="showcase-info" id="showcase-info">
+                        <span class="info-pill" id="sc-badge">CONTROL CENTRALIZADO</span>
+                        <h3 id="sc-title">Panel de Control & Radar NEXO</h3>
+                        <p id="sc-desc">Visualiza todas las áreas de tu hogar o espacio en segundos. El Radar NEXO escanea dispositivos cercanos y te permite organizarlos por Iluminación, Enchufes o Sistemas.</p>
+                        <ul class="sc-bullets" id="sc-bullets">
+                            <li>✔ Encendido y apagado instantáneo con botón APAGAR TODO</li>
+                            <li>✔ Radar NEXO con escaneo y botón + Nuevo</li>
+                            <li>✔ Acceso rápido a Soporte y Estado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE USER MANUAL SECTION -->
+    <section class="section" id="manual">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="man_tag">GUÍA PASO A PASO</span>
+                <h2 data-i18n="man_title">Manual de Usuario Rápido</h2>
+                <p data-i18n="man_sub">Aprende a configurar tu cuenta, enlazar tus dispositivos NEXO y automatizar tu hogar en menos de 3 minutos.</p>
+            </div>
+
+            <div class="manual-grid">
+                <div class="manual-steps reveal">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-num">01</div>
+                        <div class="step-body">
+                            <h4 data-i18n="m1_title">Crea tu Perfil e ID de Vivienda</h4>
+                            <p data-i18n="m1_desc">Abre la app NEXO, ingresa en Configuración (⚙️) o Registro y crea tu cuenta con Email o Google asignando un <strong>ID de Vivienda</strong> único. Todos tus equipos quedarán sincronizados en la nube.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item" data-step="2">
+                        <div class="step-num">02</div>
+                        <div class="step-body">
+                            <h4 data-i18n="m2_title">Enlaza tu Módulo por Bluetooth</h4>
+                            <p data-i18n="m2_desc">Activa el Bluetooth y la ubicación en tu teléfono. Entra a <strong>Mis Dispositivos</strong>, pulsa <em>"Configurar Wi-Fi a Dispositivo Nuevo"</em>, toca <strong>ESCANEAR</strong>, elige tu red Wi-Fi e ingresa la contraseña.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item" data-step="3">
+                        <div class="step-num">03</div>
+                        <div class="step-body">
+                            <h4 data-i18n="m3_title">Asigna Categoría y Personaliza</h4>
+                            <p data-i18n="m3_desc">En cuanto el módulo se conecte, aparecerá en el <strong>Radar NEXO</strong>. Pulsa <em>+ Luz</em>, <em>+ Enchufe</em> o <em>+ Térmico</em> y usa el ícono ✏️ para nombrarlo (ej: "Luces Comedor" o "Aire Pieza").</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item" data-step="4">
+                        <div class="step-num">04</div>
+                        <div class="step-body">
+                            <h4 data-i18n="m4_title">Programa Horarios y Monitorea</h4>
+                            <p data-i18n="m4_desc">Toca el reloj ⏱️ en cualquier dispositivo para fijar encendido y apagado automático por día. En <strong>Sistemas</strong> podrás revisar <strong>Cisterna</strong>, <strong>Térmicos</strong> y el estado general en tiempo real.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ / Troubleshooting Accordion -->
+                <div class="manual-faq reveal">
+                    <h3 class="faq-heading" data-i18n="faq_title">Preguntas Frecuentes y Soluciones</h3>
+
+                    <div class="accordion-item open">
+                        <button class="accordion-header">
+                            <span data-i18n="q1">¿Qué hago si cambio la contraseña del Wi-Fi de casa?</span>
+                            <span class="acc-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p data-i18n="a1">No necesitas desarmar nada. Toca el ícono de señal 📶 junto al nombre del dispositivo dentro de la app, elige la nueva red Wi-Fi y envíala; el módulo se reiniciará y reconectará solo.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span data-i18n="q2">¿Puedo controlar el hogar fuera de casa o desde otro país?</span>
+                            <span class="acc-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p data-i18n="a2">Sí. Una vez enlazado a tu red Wi-Fi, el hardware NEXO se comunica mediante protocolo seguro MQTT SSL con la nube, permitiéndote encender, apagar o ver el consumo desde cualquier parte del mundo.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span data-i18n="q3">¿Cómo funciona el botón "APAGAR TODO"?</span>
+                            <span class="acc-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p data-i18n="a3">Al pulsarlo, NEXO apaga al instante todas las luces y enchufes activos guardando en memoria cuáles estaban encendidos. Si vuelves a pulsar "RESTABLECER", recupera exactamente la escena anterior.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span data-i18n="q4">¿Los dispositivos cumplen normativa eléctrica europea?</span>
+                            <span class="acc-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p data-i18n="a4">Sí. Tanto los módulos empotrables compactos como los interruptores térmicos y diferenciales DIN Rail operan a 230V AC 50Hz con carcasa ignífuga UL94 V-0 y estándares CE / RoHS.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="section alt-bg" id="beneficios">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="ben_tag">¿POR QUÉ ELEGIR NEXO?</span>
+                <h2 data-i18n="ben_title">Beneficios reales para usuarios e instaladores</h2>
+            </div>
+
+            <div class="benefits-grid reveal">
+                <div class="benefit-card">
+                    <div class="benefit-metric">-30%</div>
+                    <h4 data-i18n="b1_title">Ahorro Energético Comprobado</h4>
+                    <p data-i18n="b1_desc">Identifica consumos fantasma y evita que los equipos queden encendidos sin uso gracias a la telemetría por circuito.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-metric">0 Hubs</div>
+                    <h4 data-i18n="b2_title">Sin Pasarelas Costosas</h4>
+                    <p data-i18n="b2_desc">Cada módulo NEXO se conecta directamente por Wi-Fi y Bluetooth sin obligarte a comprar concentradores adicionales ni pagar suscripciones mensuales.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-metric">100%</div>
+                    <h4 data-i18n="b3_title">Instalación Limpia y Modular</h4>
+                    <p data-i18n="b3_desc">Módulos ultracompactos para cajas de mecanismos estándar y riel DIN en cuadros eléctricos sin obras ni cableados invasivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD SECTION -->
+    <section class="section download-section" id="descargar">
+        <div class="container">
+            <div class="download-box reveal">
+                <div class="download-content">
+                    <span class="section-tag" data-i18n="dl_tag">DISPONIBLE AHORA</span>
+                    <h2 data-i18n="dl_title">Lleva NEXO en tu smartphone</h2>
+                    <p data-i18n="dl_sub">Descarga la aplicación oficial para dispositivos Android y comienza a controlar tu ecosistema inteligente hoy mismo. Versión nativa para iOS en etapa final de lanzamiento.</p>
+
+                    <div class="store-buttons">
+                        <a href="./descargas/NEXO-Domotica.apk" download class="store-btn android-btn" id="btn-download-android">
+                            <span class="store-icon">🤖</span>
+                            <div class="store-text">
+                                <small data-i18n="dl_android_sub">DESCARGA DIRECTA APK / ANDROID</small>
+                                <strong>Android App (v2.4)</strong>
+                            </div>
+                        </a>
+
+                        <div class="store-btn ios-btn disabled" title="Próximamente en App Store">
+                            <span class="store-icon"></span>
+                            <div class="store-text">
+                                <small data-i18n="dl_ios_sub">PRÓXIMAMENTE</small>
+                                <strong>iOS / App Store</strong>
+                            </div>
+                            <span class="soon-badge" data-i18n="soon_badge">Pronto</span>
+                        </div>
+                    </div>
+
+                    <p class="dl-note" id="dl-feedback" data-i18n="dl_note">
+                        Compatible con Android 8.0 o superior · Incluye soporte Bluetooth Low Energy (BLE) y sincronización en la nube.
+                    </p>
+                </div>
+
+                <div class="download-logo-card">
+                    <img src="./img/logodomotica.png" alt="NEXO Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="logo-big-fallback" style="display:none;">N</div>
+                    <span>NEXO SMART HOME</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="brand-text">N<span class="text-gradient">EXO</span></span>
+                </div>
+                <p data-i18n="footer_desc">Soluciones de domótica inteligente, telemetría energética y control de sistemas para hogares y espacios modernos.</p>
+            </div>
+
+            <div class="footer-links">
+                <h5 data-i18n="footer_nav">Navegación</h5>
+                <a href="#funciones" data-i18n="nav_features">Funciones</a>
+                <a href="#app-preview" data-i18n="nav_app">La App</a>
+                <a href="#manual" data-i18n="nav_manual">Manual de Usuario</a>
+                <a href="#descargar" data-i18n="nav_download">Descargar</a>
+            </div>
+
+            <div class="footer-links">
+                <h5 data-i18n="footer_support">Soporte Técnico</h5>
+                <a href="https://wa.me/5491159373211" target="_blank" rel="noopener">💬 WhatsApp Directo</a>
+                <a href="#manual" data-i18n="footer_faq">Preguntas Frecuentes</a>
+                <span class="footer-loc">🇪🇸 España / 🇦🇷 Argentina</span>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 NEXO Domótica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
